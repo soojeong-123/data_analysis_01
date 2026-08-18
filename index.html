@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>데이터 과학과 문제 해결 | 개념 정리 웹앱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root{
+    --ink:#12201F;
+    --ink-soft:#3E5250;
+    --paper:#F4F6F2;
+    --paper-raised:#FFFFFF;
+    --line:#D8DED4;
+    --teal:#0C7A73;
+    --teal-deep:#07514D;
+    --amber:#D98E04;
+    --amber-soft:#FBEBC7;
+    --coral:#C4483A;
+    --coral-soft:#F6E2DE;
+    --teal-soft:#DCEFEA;
+    --shadow: 0 2px 14px rgba(18,32,31,0.06);
+  }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Pretendard','IBM Plex Mono',sans-serif;
+    background:
+      linear-gradient(var(--paper) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper) 1px, transparent 1px),
+      var(--paper);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(18,32,31,0.035) 0, rgba(18,32,31,0.035) 1px, transparent 1px, transparent 28px),
+      repeating-linear-gradient(90deg, rgba(18,32,31,0.035) 0, rgba(18,32,31,0.035) 1px, transparent 1px, transparent 28px);
+    color:var(--ink);
+    min-height:100vh;
+    padding-bottom:80px;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    font-weight:600;
+  }
+
+  /* ---------- Header ---------- */
+  header.top{
+    padding:36px 6vw 20px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  header.top .eyebrow{ margin-bottom:10px; display:block; }
+  header.top h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px, 4.4vw, 46px);
+    line-height:1.15;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  header.top h1 span{ color:var(--teal); }
+  header.top p.sub{
+    margin-top:14px;
+    max-width:640px;
+    color:var(--ink-soft);
+    font-size:15.5px;
+    line-height:1.7;
+  }
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter: blur(8px);
+    background:rgba(244,246,242,0.9);
+    border-bottom:1px solid var(--line);
+    margin-top:18px;
+  }
+  .tabs-inner{
+    max-width:1120px;
+    margin:0 auto;
+    display:flex;
+    gap:2px;
+    padding:0 6vw;
+    overflow-x:auto;
+  }
+  .tab-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    white-space:nowrap;
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    padding:14px 16px;
+    cursor:pointer;
+    border-bottom:2.5px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .tab-btn .num{ color:var(--amber); margin-right:6px; }
+  .tab-btn:hover{ color:var(--ink); }
+  .tab-btn.active{ color:var(--teal-deep); border-color:var(--teal); font-weight:600; }
+
+  main{
+    max-width:1120px;
+    margin:0 auto;
+    padding:40px 6vw 0;
+  }
+
+  .panel{ display:none; animation: fadeIn .35s ease; }
+  .panel.active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(22px,3vw,30px);
+    margin-bottom:6px;
+  }
+  p.section-desc{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    max-width:680px;
+    line-height:1.7;
+    margin-bottom:26px;
+  }
+
+  /* ---------- Definition block ---------- */
+  .def-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:6px;
+    padding:24px 26px;
+    box-shadow:var(--shadow);
+    margin-bottom:28px;
+  }
+  .def-card p{ font-size:16px; line-height:1.85; }
+  .def-card mark{
+    background:var(--amber-soft);
+    color:var(--ink);
+    padding:1px 5px;
+    border-radius:3px;
+    font-weight:600;
+    box-decoration-break:clone;
+  }
+
+  /* ---------- Case grid ---------- */
+  .case-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:14px;
+    margin-bottom:8px;
+  }
+  .case-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .case-card:hover{ transform:translateY(-3px); box-shadow:var(--shadow); }
+  .case-card .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--teal-deep);
+    background:var(--teal-soft);
+    display:inline-block;
+    padding:3px 8px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+  .case-card h3{ font-size:15px; margin-bottom:6px; line-height:1.4; }
+  .case-card p{ font-size:13px; color:var(--ink-soft); line-height:1.6; }
+
+  /* ---------- Decision comparison ---------- */
+  .vs-wrap{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    gap:18px;
+    align-items:stretch;
+    margin:26px 0 30px;
+  }
+  .vs-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px;
+  }
+  .vs-card.data{ border-color:var(--teal); background:linear-gradient(180deg,#fff, var(--teal-soft) 220%); }
+  .vs-card h4{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:10px;
+  }
+  .vs-card.data h4{ color:var(--teal-deep); }
+  .vs-card p.quote{
+    font-size:14.5px; line-height:1.7; color:var(--ink);
+    font-style:italic;
+  }
+  .vs-mid{
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; color:var(--ink-soft);
+  }
+
+  .vs-tabs{
+    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;
+  }
+  .vs-tab{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    border:1px solid var(--line);
+    background:var(--paper-raised);
+    color:var(--ink-soft);
+    padding:8px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .vs-tab:hover{ border-color:var(--teal); color:var(--teal-deep); }
+  .vs-tab.active{ background:var(--teal); border-color:var(--teal); color:#fff; font-weight:600; }
+
+  /* ---------- Flip cards (특징) ---------- */
+  .flip-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:18px;
+  }
+  .flip-card{
+    perspective:1200px;
+    height:170px;
+    cursor:pointer;
+  }
+  .flip-inner{
+    position:relative;
+    width:100%; height:100%;
+    transition:transform .55s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner{ transform:rotateY(180deg); }
+  .flip-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:10px;
+    padding:20px;
+    display:flex; flex-direction:column; justify-content:center;
+    border:1px solid var(--line);
+  }
+  .flip-front{
+    background:var(--paper-raised);
+    box-shadow:var(--shadow);
+  }
+  .flip-front .fnum{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--amber); margin-bottom:8px;
+  }
+  .flip-front h3{ font-family:'Fraunces',serif; font-size:19px; font-weight:600; }
+  .flip-front .hint{ margin-top:auto; font-size:11px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; }
+  .flip-back{
+    background:var(--teal-deep);
+    color:#EFF7F5;
+    transform:rotateY(180deg);
+  }
+  .flip-back p{ font-size:13.5px; line-height:1.65; }
+
+  /* ---------- Pipeline (6단계) ---------- */
+  .pipeline{
+    display:flex;
+    gap:0;
+    margin:10px 0 30px;
+    overflow-x:auto;
+    padding-bottom:8px;
+  }
+  .pipe-node{
+    position:relative;
+    flex:1 1 0;
+    min-width:110px;
+    text-align:center;
+    cursor:pointer;
+    padding:16px 6px 0;
+  }
+  .pipe-node .dot{
+    width:38px; height:38px;
+    margin:0 auto 10px;
+    border-radius:50%;
+    background:var(--paper-raised);
+    border:2px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    color:var(--ink-soft);
+    transition: all .2s ease;
+    position:relative;
+    z-index:2;
+  }
+  .pipe-node .line{
+    position:absolute;
+    top:35px; left:-50%; right:50%;
+    height:2px;
+    background:var(--line);
+    z-index:1;
+  }
+  .pipe-node:first-child .line{ display:none; }
+  .pipe-node .label{
+    font-size:12.5px; font-weight:600; color:var(--ink-soft);
+    line-height:1.3;
+  }
+  .pipe-node.active .dot{
+    background:var(--teal); border-color:var(--teal); color:#fff;
+    box-shadow:0 0 0 5px var(--teal-soft);
+  }
+  .pipe-node.active .line, .pipe-node.passed .line{ background:var(--teal); }
+  .pipe-node.active .label{ color:var(--teal-deep); }
+
+  .step-detail{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-left:4px solid var(--amber);
+    border-radius:6px;
+    padding:26px 28px;
+    box-shadow:var(--shadow);
+  }
+  .step-detail .eyebrow{ margin-bottom:8px; }
+  .step-detail h3{ font-family:'Fraunces',serif; font-size:23px; font-weight:600; margin-bottom:12px; }
+  .step-detail p{ font-size:14.5px; line-height:1.8; color:var(--ink); margin-bottom:14px; }
+  .step-detail .example{
+    background:var(--amber-soft);
+    border-radius:6px;
+    padding:12px 14px;
+    font-size:13px;
+    color:#5C4405;
+    line-height:1.6;
+  }
+  .example b{ font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.04em; display:block; margin-bottom:4px;}
+
+  .step-bullets{ list-style:none; margin-bottom:16px; }
+  .step-bullets li{
+    position:relative;
+    padding-left:20px;
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .step-bullets li::before{
+    content:"";
+    position:absolute; left:2px; top:8px;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--teal);
+  }
+
+  .mini-table-wrap{ margin-top:16px; }
+  .mini-table-wrap .cap{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:.04em;
+    color:var(--ink-soft); margin-bottom:6px; display:block;
+  }
+  table.mini-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12.5px;
+    margin-bottom:14px;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  table.mini-table th{
+    background:var(--paper);
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    text-align:left;
+    padding:8px 10px;
+    border-bottom:1px solid var(--line);
+    font-size:11.5px;
+  }
+  table.mini-table td{
+    padding:7px 10px;
+    border-bottom:1px solid var(--line);
+    color:var(--ink);
+  }
+  table.mini-table tr:last-child td{ border-bottom:none; }
+  table.mini-table td.bad{ color:var(--coral); font-weight:600; background:var(--coral-soft); }
+  table.mini-table td.fixed{ color:var(--teal-deep); font-weight:600; background:var(--teal-soft); }
+  .table-pair{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .table-pair{ grid-template-columns:1fr; } }
+  .arrow-between{
+    text-align:center; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:var(--ink-soft); margin:2px 0;
+  }
+
+  /* ---------- Simulation widgets ---------- */
+  .sim-area{ margin-top:20px; }
+  .sim-box{
+    background:linear-gradient(180deg, #FCFDFB, var(--paper-raised));
+    border:1.5px dashed var(--teal);
+    border-radius:10px;
+    padding:22px 24px;
+  }
+  .sim-head{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .sim-badge{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; font-weight:600;
+    background:var(--teal); color:#fff;
+    padding:4px 9px; border-radius:20px;
+    flex-shrink:0;
+  }
+  .sim-head h4{ font-family:'Fraunces',serif; font-size:17px; font-weight:600; }
+  .sim-instruction{ font-size:13.5px; color:var(--ink-soft); line-height:1.7; margin-bottom:14px; }
+
+  .sim-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px; font-weight:600;
+    background:var(--teal); color:#fff;
+    border:none; border-radius:6px;
+    padding:10px 18px;
+    cursor:pointer;
+    margin-top:14px;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .sim-btn:hover{ background:var(--teal-deep); }
+  .sim-btn:active{ transform:scale(0.98); }
+  .sim-btn.small{ padding:7px 14px; font-size:11.5px; margin-top:0; }
+  .sim-btn.ghost{ background:transparent; color:var(--teal-deep); border:1.5px solid var(--teal); }
+  .sim-btn.ghost:hover{ background:var(--teal-soft); }
+  .sim-btn:disabled{ background:var(--line); color:var(--ink-soft); cursor:default; }
+
+  .sim-feedback{
+    font-size:13.5px; line-height:1.7; color:var(--ink);
+    background:var(--paper); border:1px solid var(--line);
+    border-radius:6px; padding:12px 14px; margin:14px 0;
+  }
+
+  /* persona / 문제 정의 sim */
+  .persona-card{
+    background:linear-gradient(135deg, var(--teal-soft), var(--paper-raised));
+    border:1px solid var(--teal);
+    border-radius:10px;
+    padding:20px 22px;
+    margin-bottom:6px;
+  }
+  .persona-header{ display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+  .persona-avatar{ font-size:38px; line-height:1; }
+  .persona-name{ font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:var(--ink); }
+  .persona-role{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.04em; color:var(--teal-deep); text-transform:uppercase; margin-top:2px; }
+  .persona-bio{ font-size:13.5px; line-height:1.75; color:var(--ink); margin-top:8px; }
+
+  .thought-list{ display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+  .thought-btn{
+    text-align:left; background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:10px; padding:14px 16px; cursor:pointer;
+    font-size:13.5px; line-height:1.6; color:var(--ink);
+    transition:all .15s ease;
+  }
+  .thought-btn:hover{ border-color:var(--teal); background:var(--teal-soft); }
+  .thought-btn.selected{ border-color:var(--teal); background:var(--teal-soft); font-weight:600; }
+  .quote-icon{ margin-right:8px; }
+  .thought-redirect{ border-left:3px solid var(--amber); background:var(--amber-soft); }
+
+  .madlib-box{
+    margin-top:18px; background:var(--paper); border:1px solid var(--line);
+    border-radius:8px; padding:18px;
+  }
+  .madlib-box .cap{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); display:block; margin-bottom:12px; }
+  .madlib-controls{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13.5px; color:var(--ink); margin-bottom:14px; }
+  .madlib-select{
+    font-family:'Pretendard',sans-serif; font-size:13px; font-weight:600;
+    color:var(--teal-deep); background:var(--teal-soft);
+    border:1px solid var(--teal); border-radius:6px; padding:6px 10px;
+  }
+  .madlib-preview{
+    font-size:14.5px; line-height:1.7; font-style:italic; color:var(--ink);
+    background:var(--paper-raised); border-left:3px solid var(--teal);
+    border-radius:4px; padding:12px 14px; margin-bottom:14px;
+  }
+
+  /* preprocessing table */
+  table.pp-table td, table.pp-table th{ text-align:left; }
+  table.pp-table th:last-child, table.pp-table td:last-child{ text-align:center; }
+  .pp-table-wrap{ max-height:420px; overflow-y:auto; border-radius:6px; margin-bottom:6px; }
+  .pp-table-wrap table{ margin-bottom:0; }
+  .pp-table-wrap thead th{ position:sticky; top:0; z-index:1; }
+  .pp-row{ cursor:pointer; transition:background .12s ease; }
+  .pp-row:hover{ background:var(--teal-soft); }
+  .pp-row.flagged{ background:var(--amber-soft); }
+  .pp-row.pp-correct{ background:var(--teal-soft); cursor:default; }
+  .pp-row.pp-missed{ background:var(--coral-soft); cursor:default; }
+  .pp-row.pp-falseflag{ background:var(--amber-soft); cursor:default; }
+  .pp-status{ font-size:15px; }
+  .empty-val{ color:var(--coral); font-style:italic; font-size:12px; }
+  .pp-fix-select{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:3px 4px;
+    margin-left:6px;
+    background:#fff;
+  }
+  .pp-fixlabel{ font-size:11px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; margin-left:4px; }
+
+  /* collect sim */
+  .collect-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .collect-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:8px;
+    padding:16px; text-align:center; transition:all .2s ease;
+  }
+  .collect-card.got{ border-color:var(--teal); background:var(--teal-soft); }
+  .cc-icon{ font-size:26px; margin-bottom:6px; }
+  .cc-name{ font-size:13.5px; font-weight:700; margin-bottom:4px; }
+  .cc-desc{ font-size:12px; color:var(--ink-soft); margin-bottom:12px; }
+  .cc-note{ font-size:11px; color:var(--ink-soft); background:var(--paper); border-radius:6px; padding:8px 10px; margin-bottom:12px; line-height:1.5; }
+  .collect-progress{
+    margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft);
+  }
+
+  /* merge visualization */
+  .merge-pair{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+  @media (max-width:640px){ .merge-pair{ grid-template-columns:1fr; } }
+  .merge-col .cap{ font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); margin-bottom:6px; display:block; }
+  .merge-arrow-row{ text-align:center; margin:16px 0; font-size:22px; color:var(--teal); }
+  .merge-key{ background:var(--amber-soft); color:#5C4405; font-family:'IBM Plex Mono',monospace; font-size:11px; padding:1px 6px; border-radius:4px; }
+
+  /* predict / apply sliders */
+  .predict-controls{ margin-bottom:16px; }
+  .predict-label{ display:block; font-size:13px; font-weight:600; color:var(--ink-soft); margin-bottom:8px; }
+  .sim-slider{ width:100%; accent-color:var(--teal); height:4px; margin-bottom:12px; }
+  .predict-check{ font-size:13px; color:var(--ink-soft); display:flex; align-items:center; gap:6px; }
+  .predict-result{
+    display:flex; align-items:baseline; gap:12px;
+    background:var(--teal-deep); color:#fff;
+    border-radius:8px; padding:16px 20px;
+  }
+  .pr-label{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; opacity:.8; }
+  .pr-num{ font-family:'Fraunces',serif; font-size:34px; font-weight:600; }
+  .pr-num span{ font-size:16px; font-weight:400; margin-left:4px; }
+
+  .model-chart{ width:100%; height:auto; display:block; background:var(--paper-raised); border:1px solid var(--line); border-radius:8px; }
+  .chart-legend{ display:flex; gap:16px; flex-wrap:wrap; font-size:11.5px; color:var(--ink-soft); margin-bottom:10px; }
+  .legend-dot{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  .chart-toggles{ display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--ink); margin-bottom:12px; }
+  .chart-toggles label{ display:flex; align-items:center; gap:6px; cursor:pointer; }
+  .toggle-swatch{ display:inline-block; width:16px; height:3px; border-radius:2px; }
+  .apply-calc{ background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:16px; }
+  .apply-row + .apply-row{ margin-top:14px; }
+
+  /* stats row (평가) */
+  .sim-stats-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .sim-stat{
+    flex:1; min-width:150px;
+    border-radius:8px; padding:14px 16px;
+    border:1px solid var(--line);
+  }
+  .sim-stat.bad{ background:var(--coral-soft); border-color:var(--coral); }
+  .sim-stat.good{ background:var(--teal-soft); border-color:var(--teal); }
+  .sim-stat-l{ font-size:11.5px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; }
+  .sim-stat-n{ font-family:'Fraunces',serif; font-size:26px; font-weight:600; margin:4px 0; }
+  .sim-stat-s{ font-size:11px; color:var(--ink-soft); }
+  .sim-stat-arrow{ font-size:20px; color:var(--ink-soft); }
+
+  /* guess sim */
+  .guess-card{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .guess-temp{ font-size:16px; font-weight:600; background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:10px 16px; }
+  .sim-input{
+    font-family:'IBM Plex Mono',monospace; font-size:13px;
+    border:1px solid var(--line); border-radius:6px;
+    padding:9px 12px; width:150px;
+  }
+  .guess-layout{ display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; }
+  .guess-left{ flex:1 1 260px; }
+  .guess-right{ flex:0 0 240px; }
+  .guess-right .cap{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); display:block; margin-bottom:6px; }
+  .ref-chart-block{ background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .ref-chart-block .cap{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); display:block; margin-bottom:8px; }
+
+  .note-strip{
+    margin-top:18px;
+    font-size:13px;
+    color:var(--ink-soft);
+    background:var(--coral-soft);
+    border-left:3px solid var(--coral);
+    padding:12px 16px;
+    border-radius:4px;
+  }
+
+  /* ---------- Case study (탐구활동) ---------- */
+  .study-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .study-head{
+    background:var(--teal-deep);
+    color:#EFF7F5;
+    padding:22px 26px;
+  }
+  .study-head .eyebrow{ color:#B9E4DC; }
+  .study-head h3{ font-family:'Fraunces',serif; font-size:22px; margin-top:6px; }
+  .study-body{ padding:24px 26px; }
+  .study-body p{ font-size:14.5px; line-height:1.8; color:var(--ink); margin-bottom:14px; }
+  .stat-row{ display:flex; gap:12px; flex-wrap:wrap; margin:16px 0; }
+  .stat{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px 16px;
+    min-width:120px;
+  }
+  .stat .n{ font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:20px; color:var(--teal-deep); }
+  .stat .l{ font-size:11.5px; color:var(--ink-soft); margin-top:2px; }
+
+  .check-box{
+    margin-top:20px;
+    border-top:1px dashed var(--line);
+    padding-top:18px;
+  }
+  .check-box textarea{
+    width:100%;
+    min-height:70px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:10px 12px;
+    font-family:inherit;
+    font-size:13.5px;
+    resize:vertical;
+    background:var(--paper);
+  }
+  .check-box label{ font-size:13px; font-weight:600; color:var(--ink-soft); display:block; margin-bottom:8px; }
+
+  /* ---------- Quiz ---------- */
+  .quiz{
+    margin-top:34px;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px 26px;
+  }
+  .quiz h3{ font-family:'Fraunces',serif; font-size:20px; margin-bottom:16px; }
+  .q-item{ margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .q-item:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0;}
+  .q-text{ font-size:14.5px; margin-bottom:10px; }
+  .q-opts{ display:flex; gap:8px; flex-wrap:wrap; }
+  .q-opt{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    padding:7px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .q-opt:hover{ border-color:var(--teal); }
+  .q-opt.correct{ background:var(--teal); border-color:var(--teal); color:#fff; }
+  .q-opt.wrong{ background:var(--coral); border-color:var(--coral); color:#fff; }
+  .q-fb{ font-size:12.5px; margin-top:8px; color:var(--ink-soft); display:none; }
+  .q-fb.show{ display:block; }
+
+  footer.foot{
+    max-width:1120px; margin:50px auto 0; padding:20px 6vw;
+    font-size:12px; color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media (max-width:640px){
+    .vs-wrap{ grid-template-columns:1fr; }
+    .vs-mid{ display:none; }
+    .pipe-node .label{ font-size:11px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="eyebrow">I. 데이터 과학의 이해 · 01</span>
+  <h1>데이터 과학과 <span>문제 해결</span></h1>
+  <p class="sub">교과서 1단원 내용을 한눈에 정리한 학습용 웹앱입니다. 탭을 눌러 개념 · 의사결정 · 특징 · 문제 해결 6단계 · 탐구활동을 살펴보고, 마지막 퀴즈로 이해도를 확인해 보세요.</p>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner" id="tabsInner">
+    <button class="tab-btn active" data-tab="t1"><span class="num">01</span>데이터 과학이란</button>
+    <button class="tab-btn" data-tab="t2"><span class="num">02</span>데이터 기반 의사결정</button>
+    <button class="tab-btn" data-tab="t3"><span class="num">03</span>데이터 과학의 특징</button>
+    <button class="tab-btn" data-tab="t4"><span class="num">04</span>문제 해결 6단계</button>
+    <button class="tab-btn" data-tab="t5"><span class="num">05</span>탐구활동 · 코로나19</button>
+    <button class="tab-btn" data-tab="t6"><span class="num">06</span>확인 퀴즈</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ 01 데이터 과학이란 ============ -->
+  <section class="panel active" id="t1">
+    <h2 class="section-title">데이터 과학의 개념</h2>
+    <p class="section-desc">데이터가 오늘날 "21세기의 원유"라 불리는 이유부터, 데이터 과학이 실제로 우리 삶을 바꾸고 있는 사례까지 살펴봅니다.</p>
+
+    <div class="def-card">
+      <p>데이터 과학은 데이터를 기반으로 실제 현상을 <mark>이해하고 분석</mark>하기 위해 통계, 데이터 분석, 기계학습 및 관련 방법을 <mark>통합</mark>하는 학문 분야이다. 데이터를 수집·해석하는 단계를 거치며 지식과 통찰을 이끌어 내고, 과학적 접근 방법을 적용한다는 특징을 갖는다.</p>
+    </div>
+
+    <h3 style="font-size:15px; margin-bottom:12px; color:var(--ink-soft); font-weight:700;">생각열기 — 데이터가 바꾸는 4가지 현장</h3>
+    <div class="case-grid">
+      <div class="case-card">
+        <span class="tag">의료</span>
+        <h3>당뇨병 환자 응급 판단</h3>
+        <p>질환에 따른 건강 관리 패턴을 파악해 위험 증상이 나타나면 즉시 의료진과 상담하도록 안내한다.</p>
+      </div>
+      <div class="case-card">
+        <span class="tag">축산</span>
+        <h3>돼지 사료 지급 최적화</h3>
+        <p>사료 지급 패턴을 분석해 맞춤형 사료를 지급한다.</p>
+      </div>
+      <div class="case-card">
+        <span class="tag">소상공인</span>
+        <h3>상권 분석 보고서</h3>
+        <p>업소·매출·유동 인구 데이터를 기반으로 소상공인에게 상권 분석 정보를 제공한다.</p>
+      </div>
+      <div class="case-card">
+        <span class="tag">안전</span>
+        <h3>해양 사고 위험 예보</h3>
+        <p>빅데이터를 기반으로 해역별 사고 위험도를 지도 형태로 예보한다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 데이터 기반 의사결정 ============ -->
+  <section class="panel" id="t2">
+    <h2 class="section-title">데이터 기반 의사 결정의 중요성</h2>
+    <p class="section-desc">데이터를 수집·분석하여 의사 결정을 내리는 것을 <b>데이터 기반 의사 결정</b>이라고 합니다. 같은 상황도 무엇에 근거해 판단하느냐에 따라 결과가 달라집니다. 아래 사례를 눌러 다양한 상황을 비교해 보세요.</p>
+
+    <div class="vs-tabs" id="vsTabs"></div>
+
+    <div class="vs-wrap">
+      <div class="vs-card">
+        <h4>경험 · 주관 기반 결정</h4>
+        <p class="quote" id="vsExpText"></p>
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-card data">
+        <h4>데이터 기반 결정</h4>
+        <p class="quote" id="vsDataText"></p>
+      </div>
+    </div>
+
+    <div class="def-card" style="border-left-color:var(--amber);">
+      <p>개인의 기억과 경험, 주관에 의해 결정을 내리는 방식에 비해, 데이터에 기반한 의사 결정은 더 <mark>객관적이고 합리적인 선택</mark>을 가능하게 합니다. 다만 데이터가 모든 것을 대신해 주지는 않으며, 데이터를 <mark>올바르게 해석하는 안목</mark>이 함께 필요합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 데이터 과학의 특징 ============ -->
+  <section class="panel" id="t3">
+    <h2 class="section-title">데이터 과학의 4가지 특징</h2>
+    <p class="section-desc">카드를 클릭하면 자세한 설명이 뒤집혀 나타납니다.</p>
+
+    <div class="flip-grid" id="flipGrid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="fnum">FEATURE 01</div>
+            <h3>융합적 학문</h3>
+            <div class="hint">클릭해서 설명 보기 →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>데이터 과학은 컴퓨터 과학, 수학 및 통계, 특정 분야의 전문 지식이 융합된 학문이다. 정형·컴퓨터 과학, 수학·통계, 전문 분야 지식이 서로 맞물려 하나의 접근 방식을 이룬다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="fnum">FEATURE 02</div>
+            <h3>데이터 중심적 접근</h3>
+            <div class="hint">클릭해서 설명 보기 →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>문제를 해결하는 과정에서 데이터를 중심에 둔다. 구체적인 현상에 대한 데이터를 수집하고, 이를 분석·해석하여 이론으로 만들어 간다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="fnum">FEATURE 03</div>
+            <h3>유연성</h3>
+            <div class="hint">클릭해서 설명 보기 →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>데이터 과학에서 사용하는 도구와 기술은 지속적으로 발전하고 변화한다. 따라서 항상 유연한 태도로 새로운 도구·기술을 받아들일 준비가 필요하다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="fnum">FEATURE 04</div>
+            <h3>윤리적 고려</h3>
+            <div class="hint">클릭해서 설명 보기 →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>데이터를 다루다 보면 개인 정보와 같은 민감한 정보를 다루게 될 수 있다. 따라서 데이터를 어떻게 처리하고 보호할 것인지에 대한 윤리적 고려가 반드시 필요하다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 문제 해결 6단계 ============ -->
+  <section class="panel" id="t4">
+    <h2 class="section-title">데이터 과학의 문제 해결 과정</h2>
+    <p class="section-desc">문제 정의부터 모델 활용까지 6단계로 구분하지만, 반드시 순서대로 거치는 것은 아니며 상황에 따라 생략·반복되거나 이전 단계로 되돌아갈 수 있습니다. 각 단계를 눌러 자세히 확인해 보세요.</p>
+
+    <div class="pipeline" id="pipeline"></div>
+    <div class="step-detail" id="stepDetail"></div>
+
+    <div class="note-strip">💡 6단계는 고정된 순서가 아닙니다 — 문제 상황에 따라 일부 단계는 생략되거나 반복될 수 있고, 이전 단계로 돌아가 다시 수행할 수도 있습니다.</div>
+  </section>
+
+  <!-- ============ 05 탐구활동 ============ -->
+  <section class="panel" id="t5">
+    <h2 class="section-title">탐구활동 — 데이터에 기반한 의사 결정 사례</h2>
+    <p class="section-desc">2020년 코로나19 감염병 대응은 데이터에 기반하여 문제를 해결한 대표적 사례입니다.</p>
+
+    <div class="study-card">
+      <div class="study-head">
+        <span class="eyebrow">CASE STUDY</span>
+        <h3>한국형 신종 감염병 대응 시스템</h3>
+      </div>
+      <div class="study-body">
+        <p>과학기술정보통신부와 질병관리청, 정보통신산업진흥원은 코로나19 등 신종 호흡기계 감염병 대응 협력 상황을 점검하고, '한국형 신규 감염병 대응 시스템' 구축 등 추진 경과를 공유했습니다. 대표 출연 연구 기관, 인공지능 기업, 병원 등 15개 기관이 참여해 감염병 전파 매개 변수 분석, 공간 내 감염원 전파 양상 분석, 유행 모델 및 방법론 개선, 온라인 기반 유행 양상 분석, 의료 자원 관리 등 5개 과제를 중심으로 해결책을 개발하고 있습니다.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="n">15개</div><div class="l">참여 기관</div></div>
+          <div class="stat"><div class="n">5개</div><div class="l">중점 과제</div></div>
+          <div class="stat"><div class="n">2020</div><div class="l">감염병 발생 연도</div></div>
+        </div>
+        <p style="font-size:12.5px; color:var(--ink-soft);">출처: 인공지능·데이터에 기반한 감염병 방역 정책 수립, ZDNET (2021.11.24.)</p>
+
+        <div class="check-box">
+          <label>① 자신의 관심 분야에서 데이터에 기반하여 문제를 해결한 사례를 찾아 적어 보자.</label>
+          <textarea placeholder="예: 스포츠 · 마케팅 · 환경 · 교육 분야 등에서 떠오르는 사례를 자유롭게 적어보세요 (입력 내용은 저장되지 않습니다)"></textarea>
+        </div>
+        <div class="check-box">
+          <label>② 그 사례에서 데이터 기반 의사 결정이 가진 가치는 무엇인지 서술해 보자.</label>
+          <textarea placeholder="예: 더 객관적이고 합리적인 판단이 가능해졌다 등"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 퀴즈 ============ -->
+  <section class="panel" id="t6">
+    <h2 class="section-title">확인 퀴즈</h2>
+    <p class="section-desc">배운 내용을 스스로 점검해 보세요. 선택지를 클릭하면 정답과 해설이 나타납니다.</p>
+
+    <div class="quiz" id="quiz"></div>
+  </section>
+
+</main>
+
+<footer class="foot">고등학교 데이터 과학 · I. 데이터 과학의 이해 · 01. 데이터 과학과 문제 해결 — 개념 정리 웹앱</footer>
+
+<script>
+  // ---------- Tabs ----------
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  // ---------- Flip cards ----------
+  document.querySelectorAll('.flip-card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+  });
+
+  // ---------- 경험 vs 데이터 기반 의사결정 사례 ----------
+  const vsData = [
+    {
+      label:'과목 선택',
+      exp:'"지난 학기 친한 친구가 선택한 과목을 듣고 마음에 들었어요, 이번에도 그 친구가 선택한 과목을 선택하려고요."',
+      data:'"제가 이전에 받은 성적과 진로 분야와의 관련성을 교과별로 조사해 보니, 이 과목이 저에게 가장 잘 맞는 것 같아요!"'
+    },
+    {
+      label:'축구 대표팀 전략',
+      exp:'"저 선수는 왠지 느낌이 좋아요. 감으로 봤을 때 이번 경기에 선발로 내보내는 게 맞는 것 같습니다."',
+      data:'"상대팀 선수들의 최근 경기 데이터를 분석해 보니, 우리 선수단과의 상성을 고려했을 때 이 조합이 승률이 가장 높습니다."'
+    },
+    {
+      label:'버스 노선 결정',
+      exp:'"예전부터 다니던 노선이니까 큰 문제 없으면 그대로 유지하는 게 낫지 않을까요?"',
+      data:'"교통카드 승하차 데이터를 시간대별로 분석해 보니, 이 구간은 승객이 몰리는데 배차가 부족합니다. 노선을 조정해야 합니다."'
+    },
+    {
+      label:'편의점 재고 발주',
+      exp:'"이 상품이 잘 나갈 것 같은 느낌이 들어서 넉넉하게 주문해 두려고요."',
+      data:'"최근 3개월 판매 데이터와 요일별 방문객 수를 분석해 보니, 주말에는 이 상품 발주량을 20% 늘리는 게 재고 손실을 줄일 수 있어요."'
+    },
+    {
+      label:'건강 관리',
+      exp:'"오늘따라 컨디션이 좋아 보이니까 평소보다 운동을 더 세게 해도 괜찮을 것 같아요."',
+      data:'"웨어러블 기기로 측정한 최근 일주일 수면 시간과 심박수 데이터를 보니, 오늘은 강도를 낮추고 회복에 집중하는 게 좋겠어요."'
+    }
+  ];
+
+  const vsTabsEl = document.getElementById('vsTabs');
+  const vsExpEl = document.getElementById('vsExpText');
+  const vsDataEl = document.getElementById('vsDataText');
+
+  function renderVs(idx){
+    vsTabsEl.querySelectorAll('.vs-tab').forEach((b,i)=> b.classList.toggle('active', i===idx));
+    vsExpEl.textContent = vsData[idx].exp;
+    vsDataEl.textContent = vsData[idx].data;
+  }
+
+  vsTabsEl.innerHTML = vsData.map((v,i)=>`<button class="vs-tab ${i===0?'active':''}" data-idx="${i}">${v.label}</button>`).join('');
+  vsTabsEl.querySelectorAll('.vs-tab').forEach(btn=>{
+    btn.addEventListener('click', ()=> renderVs(parseInt(btn.dataset.idx)));
+  });
+  renderVs(0);
+
+  // ---------- Pipeline (6 steps) ----------
+  const steps = [
+    {
+      label:'문제 정의하기',
+      body:'문제와 관련된 다양한 맥락을 바탕으로 문제를 어떻게 정의할지 결정하고, 전체적인 해결 계획을 수립하는 단계입니다. 같은 상황이라도 무엇을 문제로 규정하느냐에 따라 이후 데이터 수집·분석 방향이 완전히 달라지기 때문에, 문제 해결 과정에서 가장 먼저이자 가장 중요한 단계입니다.',
+      bullets:[
+        '해결하려는 문제 상황과 그 배경(맥락)을 구체적으로 파악한다',
+        '문제에 영향을 줄 수 있는 요인이 무엇인지 폭넓게 생각해 본다',
+        '문제를 어떤 질문 형태로 정의할지 결정하고, 전체 해결 계획을 세운다'
+      ],
+      example:'아이스크림 회사에서 "올여름 아이스크림 생산량을 얼마로 할까?"를 고민할 때, 기온·장마와 같은 날씨 요인이 판매에 큰 영향을 끼친다고 보면 "날씨 요인에 따른 아이스크림 판매량 예측"으로 문제를 정의할 수 있습니다. 반대로 "청소년·청년층 기호에 맞는 신제품을 개발하면 판매량에 영향을 줄 것"이라 생각하면 "신제품 개발과 판매량의 관계"로 문제를 다르게 정의할 수도 있습니다.',
+      sim:'persona'
+    },
+    {
+      label:'데이터 수집하기',
+      body:'정의된 문제와 직접 연관된 데이터를 모으는 단계입니다. 데이터의 양이 부족하거나 오류가 있는 데이터가 많으면, 이후 아무리 뛰어난 분석 방법을 적용해도 좋은 결과가 나오기 어렵습니다. 문제 정의 단계와 데이터 수집 단계는 서로 밀접하게 연결되어 있어, 필요한 데이터를 구하기 어렵다면 문제 정의를 다시 검토해야 할 수도 있습니다.',
+      bullets:[
+        '문제 해결에 꼭 필요한 데이터가 무엇인지 목록으로 정리한다',
+        '자체적으로 보유한 데이터(사내 데이터)와 외부의 공공·공개 데이터를 구분해 확보한다',
+        '데이터의 출처, 수집 기간, 수집 방식을 함께 기록해 둔다'
+      ],
+      example:'작년 아이스크림 판매량 데이터는 회사 자체 데이터를 활용하고, 기온·강수량 데이터는 기상청이 제공하는 공공 데이터를 수집합니다.',
+      sim:'collect'
+    },
+    {
+      label:'전처리 및 탐색하기',
+      body:'수집한 데이터에 비어 있는 값(결측치)이나 정상 범위에서 극단적으로 벗어난 값(이상치) 등의 오류가 있는지 확인하고, 분석하기 전에 적절한 방법으로 손보는 단계입니다. 데이터에 오류가 있는지 확인하지 않고 넘어가면 전체적인 문제 해결 과정에 심각한 장애를 초래할 수 있기 때문에 매우 중요한 단계입니다. 또한 데이터를 시각화하며 데이터가 지닌 특징을 파악하는 것도 이 단계에서 하는 중요한 일입니다.',
+      bullets:[
+        '결측치(비어 있는 값)가 있는지 확인하고, 삭제하거나 적절한 값으로 채운다',
+        '이상치(비정상적으로 튀는 값)가 있는지 확인하고, 원인을 살펴본 뒤 제외하거나 수정한다',
+        '표·그래프로 데이터를 시각화해 전체적인 분포와 경향을 살펴본다(탐색)'
+      ],
+      example:'작년 판매 데이터를 살펴보니 일일 판매량이 "-200개"로 기록되는 등 있을 수 없는 값과, 특정 이틀은 값이 아예 비어 있는 것이 발견되었습니다. 이런 오류가 있는 데이터는 분석 전에 반드시 제거하거나 처리해야 합니다.',
+      sim:'preprocess'
+    },
+    {
+      label:'모델링하기',
+      body:'전처리를 마친 데이터로부터 유용한 패턴을 추출하고, 그 패턴을 기반으로 모델(모형)을 구축하는 단계입니다. 모델은 분석가가 데이터를 직접 살펴보며 규칙을 찾아 만들 수도 있고, 컴퓨터의 자동화된 알고리즘(기계학습 등)을 통해 만들 수도 있습니다.',
+      bullets:[
+        '변수들 사이에 어떤 관계나 패턴이 있는지 탐색한다(예: 기온이 오르면 판매량도 느는가?)',
+        '패턴을 수식, 그래프, 규칙 등 활용 가능한 형태의 모델로 정리한다',
+        '필요하다면 통계 기법이나 기계학습 알고리즘 등 적절한 도구를 선택해 활용한다'
+      ],
+      example:'기온·강수량 데이터와 아이스크림 판매량 데이터 사이의 관계를 분석해 보니 "기온이 오를 때마다 판매량이 일정하게 증가하고, 비가 오는 날은 판매량이 크게 줄어든다"는 패턴이 발견되어, 이를 바탕으로 판매량을 예측하는 모델을 만들었습니다.',
+      sim:'predict'
+    },
+    {
+      label:'모델 평가하기',
+      body:'모델링 단계에서 만든 모델이 문제를 해결하는 데 적합한지 종합적인 관점에서 평가하는 단계입니다. 모델을 만들 때 미처 고려하지 못한 요소는 없는지 최종적으로 점검하고, 그 결과에 따라 모델을 실제로 사용할지 여부를 결정합니다.',
+      bullets:[
+        '모델링에 사용하지 않은 새로운 데이터로 모델의 예측 결과를 시험해 본다',
+        '실제 값과 모델의 예측값 사이의 오차(차이)가 어느 정도인지 계산한다',
+        '오차가 허용 가능한 수준인지 판단하고, 부족하면 이전 단계로 돌아가 모델을 다시 만든다'
+      ],
+      example:'모델링 단계에서 사용하지 않았던 작년 데이터를 모델에 넣어 예측해 보니, 실제 판매량과의 오차가 5% 수준으로 나타나 이 모델은 판매량을 예측하기에 적합하다고 판단했습니다.',
+      sim:'guess'
+    },
+    {
+      label:'모델 활용하기',
+      body:'평가를 통과한 모델을 실제 문제 해결과 의사 결정에 적용하는 단계입니다. 모델을 적용한 이후에도 이 모델이 계속 문제 해결에 적합한지 지속적으로 점검하는 것 역시 이 단계에서 이루어지는 중요한 일입니다.',
+      bullets:[
+        '모델의 예측 결과를 실제 의사 결정(생산량, 발주량, 전략 등)에 반영한다',
+        '모델을 적용한 뒤에도 실제 결과와 비교하며 계속 점검한다',
+        '환경이 변하면(예: 소비 트렌드 변화) 모델을 주기적으로 다시 학습·수정한다'
+      ],
+      example:'예측 모델을 바탕으로 올여름 생산량을 작년보다 4.5% 늘리기로 결정했고, 실제로 데이터 과학을 활용해 예측한 생산량 덕분에 매출 1위를 달성했습니다.',
+      sim:'apply'
+    }
+  ];
+
+  const pipelineEl = document.getElementById('pipeline');
+  const stepDetailEl = document.getElementById('stepDetail');
+
+  function renderPipeline(activeIdx){
+    pipelineEl.innerHTML = steps.map((s,i)=>`
+      <div class="pipe-node ${i===activeIdx?'active':''} ${i<activeIdx?'passed':''}" data-idx="${i}">
+        <div class="line"></div>
+        <div class="dot">${i+1}</div>
+        <div class="label">${s.label}</div>
+      </div>
+    `).join('');
+    pipelineEl.querySelectorAll('.pipe-node').forEach(node=>{
+      node.addEventListener('click', ()=>{
+        const idx = parseInt(node.dataset.idx);
+        renderPipeline(idx);
+        renderDetail(idx);
+      });
+    });
+  }
+
+  function renderDetail(idx){
+    const s = steps[idx];
+    stepDetailEl.innerHTML = `
+      <span class="eyebrow">STEP ${idx+1} / ${steps.length}</span>
+      <h3>${s.label}</h3>
+      <p>${s.body}</p>
+      <ul class="step-bullets">${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+      <div class="example"><b>교과서 예시 · 여름철 아이스크림 생산량 결정</b>${s.example}</div>
+      <div class="sim-area" id="simArea"></div>
+    `;
+    const simArea = document.getElementById('simArea');
+    if(s.sim === 'persona') initPersonaSim(simArea);
+    else if(s.sim === 'collect') initCollectSim(simArea);
+    else if(s.sim === 'preprocess') initPreprocessSim(simArea);
+    else if(s.sim === 'predict') initPredictSim(simArea);
+    else if(s.sim === 'guess') initGuessSim(simArea);
+    else if(s.sim === 'apply') initApplySim(simArea);
+  }
+
+  /* ============ 실습 시뮬레이션 ============ */
+
+  // ---- 공용 데이터: 판매 데이터 / 기온·날씨 데이터 (날짜 기준으로 나중에 병합) ----
+  // 판매 데이터: 회사가 기록한 원본(raw) 자료 — 오류가 섞여 있고, 7/7이 실수로 두 번 입력되어 있다.
+  const rawSalesData = [
+    {date:'7/1', sales:480},
+    {date:'7/2', sales:-200, issue:'outlier_neg', why:'판매량이 음수(-200개)입니다. 실제로 있을 수 없는 값(이상치)입니다.'},
+    {date:'7/3', sales:null, issue:'missing', why:'판매량 값이 비어 있습니다(결측치).'},
+    {date:'7/4', sales:512},
+    {date:'7/5', sales:9999, issue:'outlier_ext', why:'하루 판매량이 9,999개는 비정상적으로 큰 값입니다(이상치, 입력 오류로 추정).'},
+    {date:'7/6', sales:350},
+    {date:'7/7', sales:505},
+    {date:'7/8', sales:470},
+    {date:'7/9', sales:340},
+    {date:'7/10', sales:610},
+    {date:'7/11', sales:625},
+    {date:'7/12', sales:330},
+    {date:'7/13', sales:400},
+    {date:'7/14', sales:540},
+    {date:'7/15', sales:455},
+    {date:'7/16', sales:500},
+    {date:'7/17', sales:330},
+    {date:'7/18', sales:400},
+    {date:'7/19', sales:260},
+    {date:'7/7', sales:505, issue:'duplicate', why:'바로 위 7/7 데이터와 날짜·판매량이 완전히 동일합니다. 같은 날 데이터가 실수로 두 번 입력된 것으로 보입니다.'}
+  ];
+  // 기온·날씨 데이터: 기상청 자료 형태 (기온 + 비 여부)
+  const rawWeatherData = [
+    {date:'7/1', temp:29, rain:false}, {date:'7/2', temp:27, rain:false}, {date:'7/3', temp:32, rain:false},
+    {date:'7/4', temp:29, rain:false}, {date:'7/5', temp:31, rain:false}, {date:'7/6', temp:26, rain:false},
+    {date:'7/7', temp:30, rain:false}, {date:'7/8', temp:28, rain:false}, {date:'7/9', temp:30, rain:true},
+    {date:'7/10', temp:33, rain:false}, {date:'7/11', temp:34, rain:false}, {date:'7/12', temp:25, rain:false},
+    {date:'7/13', temp:27, rain:false}, {date:'7/14', temp:31, rain:false}, {date:'7/15', temp:28, rain:false},
+    {date:'7/16', temp:30, rain:false}, {date:'7/17', temp:29, rain:true}, {date:'7/18', temp:32, rain:true},
+    {date:'7/19', temp:27, rain:true}
+  ];
+  // 판매 데이터를 기준으로 날짜가 같은 기온 데이터를 붙인다 (7/7처럼 판매 데이터에 중복된 날짜가 있으면 그대로 두 행이 된다)
+  const ppRows = rawSalesData.map((s,i)=>{
+    const w = rawWeatherData.find(x=>x.date===s.date) || {temp:null, rain:false};
+    return { id:i+1, date:s.date, temp:w.temp, rain:w.rain, sales:s.sales, issue:s.issue||null, why:s.why };
+  });
+
+  function mean(arr){ return arr.reduce((a,b)=>a+b,0)/arr.length; }
+  function linreg(points){
+    const xbar = mean(points.map(p=>p.x));
+    const ybar = mean(points.map(p=>p.y));
+    let num=0, den=0;
+    points.forEach(p=>{ num += (p.x-xbar)*(p.y-ybar); den += (p.x-xbar)*(p.x-xbar); });
+    const slope = num/den;
+    return { slope, intercept: ybar - slope*xbar };
+  }
+  // 전처리된(오류 없는) 데이터만으로 모델을 학습한다
+  const clearRows = ppRows.filter(r=>!r.issue && !r.rain && typeof r.sales==='number');
+  const rainRows  = ppRows.filter(r=>!r.issue && r.rain && typeof r.sales==='number');
+  const MODEL = (function(){
+    const reg = linreg(clearRows.map(r=>({x:r.temp, y:r.sales})));
+    const clearMean = mean(clearRows.map(r=>r.sales));
+    const rainMean = mean(rainRows.map(r=>r.sales));
+    return { slope:reg.slope, intercept:reg.intercept, rainPenalty: Math.round(clearMean-rainMean), clearMean:Math.round(clearMean), rainMean:Math.round(rainMean) };
+  })();
+  function predictFormula(t, rain){
+    const base = MODEL.intercept + MODEL.slope*t;
+    return Math.max(0, Math.round(base - (rain ? MODEL.rainPenalty : 0)));
+  }
+
+  function downloadCSV(filename, csvRows){
+    const csv = csvRows.map(r=>r.join(',')).join('\n');
+    const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }
+
+  // ---- 0) 문제 정의 시뮬레이션 (페르소나) ----
+  const PERSONA = {
+    avatar:'🍦',
+    name:'무인 아이스크림 가게 사장님',
+    role:'PERSONA · 학교 앞 냉동 간식 무인매장',
+    bio:[
+      '당신은 학교 정문 앞에서 무인 아이스크림 가게를 운영한 지 8개월째인 사장님입니다. 커다란 냉동고에 여러 종류의 아이스크림을 채워 두고, 학생들이 직접 골라 셀프 계산대에서 결제하는 방식으로 24시간 운영하고 있습니다.',
+      '요즘 고민이 하나 있습니다. 어떤 날은 오후만 되면 인기 제품이 동나서 손님을 놓치고, 또 어떤 날은 재고가 잔뜩 남아서 결국 유통기한을 넘겨 버리는 일이 반복되고 있습니다. 매일 "감"으로 발주량을 정하다 보니 손실이 계속 쌓이고 있습니다.',
+      '다행히 가게가 속한 프랜차이즈 본사에서 전국 가맹점의 판매 데이터를 정리해서 제공해 주고, 기온 자료는 기상청 공공데이터로 누구나 받을 수 있다는 걸 알게 되었습니다. 이 데이터로 무언가 해결할 수 있을 것 같습니다.'
+    ]
+  };
+  const THOUGHTS = [
+    {
+      id:'temp_rain',
+      text:'"날씨에 따라 손님이 몰리는 날이 다른 것 같은데... 이걸 미리 알 수 있다면 재고를 맞춰서 준비할 수 있을 텐데."',
+      good:true,
+      feedback:'좋은 방향이에요! 기온·날씨와 판매량 사이의 관계는 우리가 가진 데이터(기상청 기온 자료 + 가게 판매 데이터)로 바로 확인해 볼 수 있는 문제입니다.'
+    },
+    {
+      id:'payment',
+      text:'"무인 결제가 불편하다는 리뷰가 몇 개 보이던데... 결제 시스템을 바꿔야 하나?"',
+      good:false,
+      feedback:'중요한 고민이지만, 이 문제를 풀려면 고객 리뷰·설문 데이터가 필요해요. 오늘 우리에게 준비된 데이터(기온·판매량)로는 다루기 어려운 문제입니다.'
+    },
+    {
+      id:'marketing',
+      text:'"인스타그램에 홍보를 좀 해야 하나? 어떤 이벤트가 반응이 좋을지 궁금하네."',
+      good:false,
+      feedback:'좋은 아이디어지만, 이 문제를 풀려면 SNS 반응·이벤트 데이터가 필요해요. 오늘 우리에게 준비된 데이터(기온·판매량)로는 다루기 어려운 문제입니다.'
+    }
+  ];
+  const MADLIB = {
+    dd1:[{v:'temp_rain', t:'기온과 비 여부'}, {v:'weekday', t:'요일'}, {v:'temp_only', t:'기온만'}],
+    dd2:[{v:'sales', t:'아이스크림 판매량'}, {v:'customers', t:'방문 손님 수'}, {v:'revenue', t:'매출액'}],
+    dd3:[{v:'stock', t:'발주량(재고량)'}, {v:'price', t:'가격'}, {v:'hours', t:'영업시간'}]
+  };
+  const MADLIB_RECOMMENDED = {dd1:'temp_rain', dd2:'sales', dd3:'stock'};
+
+  function initPersonaSim(container){
+    const state = { chosen:null, dd1:'temp_rain', dd2:'sales', dd3:'stock', confirmed:false };
+
+    function personaCard(){
+      return `<div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-avatar">${PERSONA.avatar}</div>
+          <div>
+            <div class="persona-name">${PERSONA.name}</div>
+            <div class="persona-role">${PERSONA.role}</div>
+          </div>
+        </div>
+        ${PERSONA.bio.map(p=>`<p class="persona-bio">${p}</p>`).join('')}
+      </div>`;
+    }
+
+    function thoughtsBlock(){
+      let html = `<p class="sim-instruction" style="margin-top:16px;">사장님의 머릿속에 여러 생각이 스쳐 지나갑니다. 오늘 함께 풀어볼 고민을 하나 골라 보세요.</p>`;
+      html += `<div class="thought-list">`;
+      THOUGHTS.forEach(t=>{
+        const isSel = state.chosen === t.id;
+        html += `<button class="thought-btn ${isSel?'selected':''}" data-id="${t.id}"><span class="quote-icon">💭</span>${t.text}</button>`;
+        if(isSel){
+          html += `<div class="sim-feedback ${t.good?'':'thought-redirect'}">${t.feedback}${!t.good?' <button class="sim-btn small ghost" id="goodThoughtBtn" style="margin-left:8px;">기온·판매량 고민 살펴보기 →</button>':''}</div>`;
+        }
+      });
+      html += `</div>`;
+      return html;
+    }
+
+    function madlibBlock(){
+      const sentence = `<b>${MADLIB.dd1.find(o=>o.v===state.dd1).t}</b>에 따라 <b>${MADLIB.dd2.find(o=>o.v===state.dd2).t}</b>이 어떻게 달라지는지 예측하여, <b>${MADLIB.dd3.find(o=>o.v===state.dd3).t}</b>을 결정한다.`;
+      let html = `<div class="madlib-box">
+        <span class="cap">이 고민을 데이터 과학이 다룰 수 있는 '문제 정의문'으로 만들어 봅시다</span>
+        <div class="madlib-controls">
+          <select class="madlib-select" id="dd1">${MADLIB.dd1.map(o=>`<option value="${o.v}" ${o.v===state.dd1?'selected':''}>${o.t}</option>`).join('')}</select>
+          <span>에 따라</span>
+          <select class="madlib-select" id="dd2">${MADLIB.dd2.map(o=>`<option value="${o.v}" ${o.v===state.dd2?'selected':''}>${o.t}</option>`).join('')}</select>
+          <span>을 예측하여</span>
+          <select class="madlib-select" id="dd3">${MADLIB.dd3.map(o=>`<option value="${o.v}" ${o.v===state.dd3?'selected':''}>${o.t}</option>`).join('')}</select>
+          <span>을 결정한다.</span>
+        </div>
+        <div class="madlib-preview">"${sentence}"</div>
+        <button class="sim-btn" id="confirmDefBtn">이 문제로 확정하기</button>
+        <div id="defResult"></div>
+      </div>`;
+      return html;
+    }
+
+    function render(){
+      let html = `<div class="sim-box"><div class="sim-head"><span class="sim-badge">🧪 실습</span><h4>문제 정의 시뮬레이션 — 사장님이 되어 문제를 정의해 보기</h4></div>`;
+      html += personaCard();
+      html += thoughtsBlock();
+      if(state.chosen === 'temp_rain'){
+        html += madlibBlock();
+      }
+      html += `</div>`;
+      container.innerHTML = html;
+
+      container.querySelectorAll('.thought-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{ state.chosen = btn.dataset.id; state.confirmed=false; render(); });
+      });
+      const goodBtn = container.querySelector('#goodThoughtBtn');
+      goodBtn && goodBtn.addEventListener('click', ()=>{ state.chosen = 'temp_rain'; render(); });
+
+      if(state.chosen === 'temp_rain'){
+        const dd1 = container.querySelector('#dd1');
+        const dd2 = container.querySelector('#dd2');
+        const dd3 = container.querySelector('#dd3');
+        const preview = container.querySelector('.madlib-preview');
+        function updatePreview(){
+          state.dd1 = dd1.value; state.dd2 = dd2.value; state.dd3 = dd3.value;
+          preview.innerHTML = `"<b>${MADLIB.dd1.find(o=>o.v===state.dd1).t}</b>에 따라 <b>${MADLIB.dd2.find(o=>o.v===state.dd2).t}</b>이 어떻게 달라지는지 예측하여, <b>${MADLIB.dd3.find(o=>o.v===state.dd3).t}</b>을 결정한다."`;
+        }
+        dd1.addEventListener('change', updatePreview);
+        dd2.addEventListener('change', updatePreview);
+        dd3.addEventListener('change', updatePreview);
+        container.querySelector('#confirmDefBtn').addEventListener('click', ()=>{
+          const match = state.dd1===MADLIB_RECOMMENDED.dd1 && state.dd2===MADLIB_RECOMMENDED.dd2 && state.dd3===MADLIB_RECOMMENDED.dd3;
+          const resultEl = container.querySelector('#defResult');
+          if(match){
+            resultEl.innerHTML = `<div class="note-strip" style="margin-top:12px;">🎉 좋습니다! 이 문제 정의라면 우리가 가진 데이터(기온·비 여부·판매량)로 바로 다음 단계인 <b>데이터 수집하기</b>를 진행할 수 있어요.</div>`;
+          } else {
+            resultEl.innerHTML = `<div class="note-strip" style="margin-top:12px;">이 정의도 흥미로운 접근이에요! 다만 오늘 준비된 데이터로는 확인하기 어려운 조합이 섞여 있어서, 다음 단계부터는 편의상 "기온과 비 여부에 따라 아이스크림 판매량을 예측하여 발주량(재고량)을 결정한다"는 정의를 기준으로 진행할게요.</div>`;
+          }
+        });
+      }
+    }
+    render();
+  }
+
+  // ---- 1) 데이터 수집 시뮬레이션 ----
+  const collectSources = [
+    {
+      id:'sales', icon:'📊', name:'회사 자체 판매 데이터', desc:'일별 아이스크림 판매량 기록',
+      action:'download', btnLabel:'샘플 CSV 다운로드 ⬇',
+      note:'실제 회사의 내부 판매 데이터는 공개되어 있지 않아, 수업에서 함께 쓸 샘플 데이터를 CSV 파일로 내려받습니다.'
+    },
+    {
+      id:'weather', icon:'🌦️', name:'기상청 공공 데이터', desc:'종관기상관측(ASOS) 일별 기온 자료',
+      action:'link', url:'https://data.kma.go.kr/', btnLabel:'실제 데이터 보러 가기 ↗',
+      note:'기상청 기상자료개방포털(data.kma.go.kr)로 이동합니다. 지점과 기간을 검색하면 실제 일별 기온 자료를 내려받을 수 있어요.'
+    }
+  ];
+  function initCollectSim(container){
+    const got = new Set();
+    function render(){
+      let html = `<div class="sim-box"><div class="sim-head"><span class="sim-badge">🧪 실습</span><h4>데이터 수집 시뮬레이션</h4></div>`;
+      html += `<p class="sim-instruction">문제 해결에 필요한 데이터를 직접 수집해 보세요. 버튼을 누르면 실제 데이터 출처로 이동하거나, 샘플 데이터를 내려받습니다.</p>`;
+      html += `<div class="collect-grid">`;
+      collectSources.forEach(s=>{
+        const g = got.has(s.id);
+        html += `<div class="collect-card ${g?'got':''}">
+          <div class="cc-icon">${s.icon}</div>
+          <div class="cc-name">${s.name}</div>
+          <div class="cc-desc">${s.desc}</div>
+          <div class="cc-note">${s.note}</div>
+          <button class="sim-btn small ${g?'ghost':''}" data-id="${s.id}">${g?'✅ 수집 완료 (다시 열기)':s.btnLabel}</button>
+        </div>`;
+      });
+      html += `</div><div class="collect-progress">수집 완료 ${got.size} / ${collectSources.length}</div>`;
+      if(got.size === collectSources.length){
+        html += `<div class="note-strip" style="margin-top:14px;">필요한 데이터를 모두 모았습니다! 이제 다음 단계인 <b>전처리 및 탐색하기</b>에서 두 데이터를 날짜 기준으로 합쳐 볼까요?</div>`;
+      }
+      html += `</div>`;
+      container.innerHTML = html;
+      container.querySelectorAll('.collect-card button').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const src = collectSources.find(s=>s.id===btn.dataset.id);
+          if(src.action === 'link'){
+            window.open(src.url, '_blank', 'noopener');
+          } else if(src.action === 'download'){
+            const rows = [['날짜','판매량(개)'], ...rawSalesData.map(r=>[r.date, r.sales===null?'':r.sales])];
+            downloadCSV('아이스크림_판매데이터.csv', rows);
+          }
+          got.add(btn.dataset.id);
+          render();
+        });
+      });
+    }
+    render();
+  }
+
+  // ---- 2) 전처리 시뮬레이션 ----
+  const fixOptionsMap = {
+    outlier_neg: [{v:'exclude', t:'제외하기'},{v:'mean', t:'평균값으로 대체'},{v:'keep', t:'그대로 두기'}],
+    outlier_ext: [{v:'exclude', t:'제외하기'},{v:'mean', t:'평균값으로 대체'},{v:'keep', t:'그대로 두기'}],
+    missing: [{v:'mean', t:'평균값으로 채우기'},{v:'exclude', t:'제외하기'},{v:'keep', t:'그대로 두기'}],
+    duplicate: [{v:'dedupe', t:'중복 제거하기'},{v:'keep', t:'그대로 두기'}]
+  };
+  const ppRecommended = {outlier_neg:'exclude', outlier_ext:'exclude', missing:'mean', duplicate:'dedupe'};
+
+  function ppRawStats(){
+    const nums = ppRows.map(r=>r.sales).filter(v=> typeof v==='number' && !isNaN(v));
+    return { count:nums.length, mean: Math.round(nums.reduce((a,b)=>a+b,0)/nums.length) };
+  }
+  function ppCleanStats(fixChoices){
+    const normals = ppRows.filter(r=>!r.issue).map(r=>r.sales);
+    const meanOfNormals = Math.round(normals.reduce((a,b)=>a+b,0)/normals.length);
+    const values = [];
+    ppRows.forEach(r=>{
+      if(!r.issue){ values.push(r.sales); return; }
+      const choice = fixChoices[r.id] || ppRecommended[r.issue];
+      if(r.issue === 'duplicate'){
+        if(choice === 'keep') values.push(r.sales);
+        return; // dedupe → drop
+      }
+      if(choice === 'exclude') return;
+      if(choice === 'mean') { values.push(meanOfNormals); return; }
+      if(choice === 'keep' && typeof r.sales === 'number') values.push(r.sales);
+    });
+    const nums = values.filter(v=> typeof v==='number' && !isNaN(v));
+    return { count:nums.length, mean: nums.length? Math.round(nums.reduce((a,b)=>a+b,0)/nums.length):0 };
+  }
+
+  function initPreprocessSim(container){
+    const state = { phase:'merge', flagged:new Set(), fixChoices:{} };
+
+    function grade(){
+      let correct=0, missed=0, falseFlag=0;
+      const totalIssues = ppRows.filter(r=>r.issue).length;
+      ppRows.forEach(r=>{
+        const f = state.flagged.has(r.id);
+        if(r.issue && f) correct++;
+        else if(r.issue && !f) missed++;
+        else if(!r.issue && f) falseFlag++;
+      });
+      return {correct, missed, falseFlag, totalIssues};
+    }
+
+    function buildTable(mode){
+      const rowsHtml = ppRows.map(r=>{
+        const salesDisplay = r.sales===null ? '<span class="empty-val">(빈 값)</span>' : r.sales.toLocaleString()+'개';
+        const weatherDisplay = r.rain ? '☔ 비' : '☀️ 맑음';
+        const isIssue = !!r.issue;
+        const wasFlagged = state.flagged.has(r.id);
+        let rowClass = 'pp-row';
+        let statusCell = '';
+        let titleAttr = '';
+
+        if(mode === 'diagnose'){
+          if(wasFlagged) rowClass += ' flagged';
+          statusCell = `<td class="pp-status">${wasFlagged?'🚩':''}</td>`;
+        } else {
+          let icon = '';
+          if(isIssue && wasFlagged){ icon='✅'; rowClass += ' pp-correct'; }
+          else if(isIssue && !wasFlagged){ icon='❌'; rowClass += ' pp-missed'; }
+          else if(!isIssue && wasFlagged){ icon='⚠️'; rowClass += ' pp-falseflag'; }
+          if(isIssue) titleAttr = ` title="${r.why}"`;
+
+          if(mode === 'review' && isIssue){
+            const opts = fixOptionsMap[r.issue];
+            const chosen = state.fixChoices[r.id] || ppRecommended[r.issue];
+            statusCell = `<td class="pp-status">${icon}<select class="pp-fix-select" data-id="${r.id}">${opts.map(o=>`<option value="${o.v}" ${o.v===chosen?'selected':''}>${o.t}</option>`).join('')}</select></td>`;
+          } else if(mode === 'done' && isIssue){
+            const chosen = state.fixChoices[r.id] || ppRecommended[r.issue];
+            const label = (fixOptionsMap[r.issue].find(o=>o.v===chosen)||{}).t || '';
+            statusCell = `<td class="pp-status">${icon}<span class="pp-fixlabel">${label}</span></td>`;
+          } else {
+            statusCell = `<td class="pp-status">${icon}</td>`;
+          }
+        }
+        return `<tr class="${rowClass}" data-id="${r.id}"${titleAttr}><td>${r.date}</td><td>${r.temp}℃</td><td>${weatherDisplay}</td><td>${salesDisplay}</td>${statusCell}</tr>`;
+      }).join('');
+      return `<div class="pp-table-wrap"><table class="mini-table pp-table"><thead><tr><th>날짜</th><th>기온</th><th>날씨</th><th>판매량</th><th>${mode==='diagnose'?'표시':'상태'}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+    }
+
+    function buildRawTable(kind){
+      const rows = kind === 'sales' ? rawSalesData : rawWeatherData;
+      const header = kind === 'sales' ? '판매량(개)' : '기온(℃) · 날씨';
+      const body = rows.map(r=>{
+        const v = kind === 'sales'
+          ? (r.sales===null? '<span class="empty-val">(빈 값)</span>' : r.sales.toLocaleString())
+          : `${r.temp}℃ ${r.rain?'☔':'☀️'}`;
+        return `<tr><td><span class="merge-key">${r.date}</span></td><td>${v}</td></tr>`;
+      }).join('');
+      return `<div class="pp-table-wrap"><table class="mini-table"><thead><tr><th>날짜</th><th>${header}</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    }
+
+    function render(){
+      let html = `<div class="sim-box"><div class="sim-head"><span class="sim-badge">🧪 실습</span><h4>전처리 시뮬레이션 — 아이스크림 판매 데이터 정제하기</h4></div>`;
+
+      if(state.phase === 'merge'){
+        html += `<p class="sim-instruction">데이터 수집 단계에서 모아 온 두 데이터는 아직 <b>따로따로</b> 있습니다. 두 표 모두 <span class="merge-key">날짜</span> 열을 가지고 있으니, 이 <b>날짜를 기준(key)</b>으로 하나의 표로 합쳐보겠습니다.</p>`;
+        html += `<div class="merge-pair">
+          <div class="merge-col"><span class="cap">판매 데이터 (회사 자체)</span>${buildRawTable('sales')}</div>
+          <div class="merge-col"><span class="cap">기온 데이터 (기상청)</span>${buildRawTable('weather')}</div>
+        </div>`;
+        html += `<div class="merge-arrow-row">⬇ 날짜 기준으로 병합(JOIN) ⬇</div>`;
+        html += `<button class="sim-btn" id="ppMergeBtn">날짜 기준으로 합치기</button>`;
+      } else if(state.phase === 'diagnose'){
+        html += `<div class="sim-feedback">✅ 두 데이터를 <span class="merge-key">날짜</span> 기준으로 합쳤습니다. 이제 합쳐진 표에서 오류를 찾아볼까요?</div>`;
+        html += `<p class="sim-instruction">아래 표에서 <b>오류가 있다고 생각되는 행</b>을 클릭해서 표시해 보세요(다시 클릭하면 표시가 해제됩니다). 다 찾았으면 진단을 제출하세요.</p>`;
+        html += buildTable('diagnose');
+        html += `<button class="sim-btn" id="ppSubmitBtn">진단 제출하기</button>`;
+      } else if(state.phase === 'review'){
+        const g = grade();
+        html += `<div class="sim-feedback">🔍 진단 결과 — 오류 ${g.totalIssues}건 중 <b>${g.correct}건</b>을 정확히 찾았습니다.${g.missed>0?` 놓친 오류 ${g.missed}건은 자동으로 표시했어요.`:''}${g.falseFlag>0?` 정상 데이터를 오류로 표시한 경우 ${g.falseFlag}건.`:''}</div>`;
+        html += buildTable('review');
+        html += `<p class="sim-instruction" style="margin-top:14px;">이제 오류로 확인된 데이터를 어떻게 처리할지 선택해 보세요. (칸 위에 마우스를 올리면 오류 이유가 나와요 · 추천 방법이 기본 선택되어 있습니다)</p>`;
+        html += `<button class="sim-btn" id="ppApplyBtn">전처리 적용하기</button>`;
+      } else if(state.phase === 'done'){
+        const raw = ppRawStats();
+        const clean = ppCleanStats(state.fixChoices);
+        html += buildTable('done');
+        html += `<div class="sim-stats-row">
+          <div class="sim-stat bad"><div class="sim-stat-l">원본 평균 (오류 포함)</div><div class="sim-stat-n">${raw.mean.toLocaleString()}개</div><div class="sim-stat-s">데이터 ${raw.count}개 기준</div></div>
+          <div class="sim-stat-arrow">→</div>
+          <div class="sim-stat good"><div class="sim-stat-l">전처리 후 평균</div><div class="sim-stat-n">${clean.mean.toLocaleString()}개</div><div class="sim-stat-s">데이터 ${clean.count}개 기준</div></div>
+        </div>`;
+        html += `<div class="note-strip" style="margin-top:14px;">이상치 하나(9,999개)가 평균을 크게 왜곡시켰던 것을 확인할 수 있습니다. 이렇게 전처리를 거치지 않으면 다음 모델링 단계에서 잘못된 패턴을 학습하게 됩니다.</div>`;
+        html += `<button class="sim-btn ghost" id="ppResetBtn">↺ 처음부터 다시 해보기</button>`;
+      }
+
+      html += `</div>`;
+      container.innerHTML = html;
+
+      if(state.phase === 'merge'){
+        const btn = container.querySelector('#ppMergeBtn');
+        btn && btn.addEventListener('click', ()=>{ state.phase='diagnose'; render(); });
+      } else if(state.phase === 'diagnose'){
+        container.querySelectorAll('.pp-table tbody tr').forEach(tr=>{
+          tr.addEventListener('click', ()=>{
+            const id = parseInt(tr.dataset.id);
+            if(state.flagged.has(id)) state.flagged.delete(id); else state.flagged.add(id);
+            render();
+          });
+        });
+        const btn = container.querySelector('#ppSubmitBtn');
+        btn && btn.addEventListener('click', ()=>{ state.phase='review'; render(); });
+      } else if(state.phase === 'review'){
+        container.querySelectorAll('.pp-fix-select').forEach(sel=>{
+          sel.addEventListener('change', ()=>{ state.fixChoices[parseInt(sel.dataset.id)] = sel.value; });
+        });
+        const btn = container.querySelector('#ppApplyBtn');
+        btn && btn.addEventListener('click', ()=>{ state.phase='done'; render(); });
+      } else if(state.phase === 'done'){
+        const btn = container.querySelector('#ppResetBtn');
+        btn && btn.addEventListener('click', ()=>{ initPreprocessSim(container); });
+      }
+    }
+    render();
+  }
+
+  // ---- 3) 모델링 시뮬레이션 (예측 계산기 + 산점도 그래프) ----
+  const CHART_W=460, CHART_H=260, PAD_L=44, PAD_R=16, PAD_T=16, PAD_B=34;
+  const X_MIN=20, X_MAX=36, Y_MIN=0, Y_MAX=700;
+  function chartX(t){ return PAD_L + (t-X_MIN)/(X_MAX-X_MIN)*(CHART_W-PAD_L-PAD_R); }
+  function chartY(s){ return CHART_H-PAD_B - (Math.min(s,Y_MAX)-Y_MIN)/(Y_MAX-Y_MIN)*(CHART_H-PAD_T-PAD_B); }
+
+  function buildModelChart(opts){
+    opts = opts || {};
+    const showClear = opts.showClear !== false;
+    const showRain = opts.showRain !== false;
+    const showMarker = opts.showMarker !== false;
+    const clearPts = clearRows.map(r=>({t:r.temp, s:r.sales}));
+    const rainPts = rainRows.map(r=>({t:r.temp, s:r.sales}));
+    const gridYs=[0,200,400,600];
+    const gridXs=[20,24,28,32,36];
+    let svg = `<svg viewBox="0 0 ${CHART_W} ${CHART_H}" class="model-chart" xmlns="http://www.w3.org/2000/svg">`;
+    gridYs.forEach(gy=>{
+      const y=chartY(gy);
+      svg += `<line x1="${PAD_L}" y1="${y}" x2="${CHART_W-PAD_R}" y2="${y}" stroke="#D8DED4" stroke-width="1"/>`;
+      svg += `<text x="${PAD_L-8}" y="${y+4}" text-anchor="end" font-size="10" fill="#3E5250" font-family="IBM Plex Mono, monospace">${gy}</text>`;
+    });
+    gridXs.forEach(gx=>{
+      const x=chartX(gx);
+      svg += `<text x="${x}" y="${CHART_H-PAD_B+18}" text-anchor="middle" font-size="10" fill="#3E5250" font-family="IBM Plex Mono, monospace">${gx}℃</text>`;
+    });
+    svg += `<line x1="${PAD_L}" y1="${PAD_T}" x2="${PAD_L}" y2="${CHART_H-PAD_B}" stroke="#3E5250" stroke-width="1"/>`;
+    svg += `<line x1="${PAD_L}" y1="${CHART_H-PAD_B}" x2="${CHART_W-PAD_R}" y2="${CHART_H-PAD_B}" stroke="#3E5250" stroke-width="1"/>`;
+    if(showClear){
+      svg += `<line x1="${chartX(X_MIN)}" y1="${chartY(predictFormula(X_MIN,false))}" x2="${chartX(X_MAX)}" y2="${chartY(predictFormula(X_MAX,false))}" stroke="#D98E04" stroke-width="2.5" stroke-dasharray="5,4"/>`;
+    }
+    if(showRain){
+      svg += `<line x1="${chartX(X_MIN)}" y1="${chartY(predictFormula(X_MIN,true))}" x2="${chartX(X_MAX)}" y2="${chartY(predictFormula(X_MAX,true))}" stroke="#4472A8" stroke-width="2.5" stroke-dasharray="2,4"/>`;
+    }
+    clearPts.forEach(p=>{
+      svg += `<circle cx="${chartX(p.t)}" cy="${chartY(p.s)}" r="5" fill="#0C7A73" fill-opacity="0.85" stroke="#fff" stroke-width="1.5"/>`;
+    });
+    rainPts.forEach(p=>{
+      svg += `<circle cx="${chartX(p.t)}" cy="${chartY(p.s)}" r="5" fill="#4472A8" fill-opacity="0.9" stroke="#fff" stroke-width="1.5"/>`;
+    });
+    if(showMarker){
+      svg += `<circle id="predictMarker" cx="${chartX(29)}" cy="${chartY(predictFormula(29,false))}" r="7" fill="#C4483A" stroke="#fff" stroke-width="2"/>`;
+    }
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function initPredictSim(container){
+    const state = { temp:29, rain:false, showClear:true, showRain:true };
+
+    container.innerHTML = `<div class="sim-box"><div class="sim-head"><span class="sim-badge">🧪 실습</span><h4>모델링 시뮬레이션 — 패턴을 그래프로 확인하고 예측해 보기</h4></div>
+    <p class="sim-instruction">아래 산점도는 전처리를 마친 정상 데이터의 <b>기온(x축)과 판매량(y축)</b>을 점으로 나타낸 것입니다. 초록 점은 맑은 날, 파란 점은 비가 온 날입니다. 추세선은 체크박스로 켜고 꺼 볼 수 있어요.</p>
+    <div class="chart-legend">
+      <span><span class="legend-dot" style="background:#0C7A73;"></span>맑은 날 데이터</span>
+      <span><span class="legend-dot" style="background:#4472A8;"></span>비 오는 날 데이터</span>
+      <span><span class="legend-dot" style="background:#C4483A;"></span>내가 선택한 조건의 예측값</span>
+    </div>
+    <div class="chart-toggles">
+      <label><input type="checkbox" id="showClearChk" checked> <span class="toggle-swatch" style="background:#D98E04;"></span>맑은 날 추세선 보기</label>
+      <label><input type="checkbox" id="showRainChk" checked> <span class="toggle-swatch" style="background:#4472A8;"></span>비 오는 날 추세선 보기</label>
+    </div>
+    <div id="modelChartWrap">${buildModelChart(state)}</div>
+    <div class="sim-feedback" style="margin-top:14px;">
+      📐 이 데이터로 계산해 보니 — 맑은 날 평균 판매량은 <b>${MODEL.clearMean.toLocaleString()}개</b>, 비 오는 날 평균 판매량은 <b>${MODEL.rainMean.toLocaleString()}개</b>였습니다. 그 차이는 약 <b>${MODEL.rainPenalty.toLocaleString()}개</b>로, 비가 오면 판매량이 이만큼 줄어드는 경향이 있다는 뜻입니다. 또한 기온이 <b>1℃ 오를 때마다 판매량이 평균 약 ${Math.round(MODEL.slope).toLocaleString()}개씩</b> 증가하는 경향(회귀 기울기)도 확인됐습니다.
+    </div>
+    <div class="predict-controls" style="margin-top:16px;">
+      <label class="predict-label">기온: <b id="tempVal">29</b>℃</label>
+      <input type="range" min="20" max="36" value="29" id="tempSlider" class="sim-slider">
+      <label class="predict-check"><input type="checkbox" id="rainCheck"> 비가 오는 날</label>
+    </div>
+    <div class="predict-result"><div class="pr-label">예측 판매량</div><div class="pr-num" id="prNum">0<span>개</span></div></div>
+    <div class="note-strip" style="margin-top:14px;">이렇게 실제 데이터에서 계산한 "기온당 증가량"과 "비 오는 날 감소량"을 규칙으로 삼아 모델을 만들었습니다. 슬라이더를 움직이면 그래프 위의 빨간 점도 함께 움직입니다.</div>
+    </div>`;
+
+    const tempSlider = container.querySelector('#tempSlider');
+    const rainCheck = container.querySelector('#rainCheck');
+    const tempVal = container.querySelector('#tempVal');
+    const prNum = container.querySelector('#prNum');
+    const showClearChk = container.querySelector('#showClearChk');
+    const showRainChk = container.querySelector('#showRainChk');
+    const chartWrap = container.querySelector('#modelChartWrap');
+
+    function updateMarker(){
+      const pred = predictFormula(state.temp, state.rain);
+      prNum.innerHTML = pred.toLocaleString()+'<span>개</span>';
+      const marker = container.querySelector('#predictMarker');
+      if(marker){
+        marker.setAttribute('cx', chartX(state.temp));
+        marker.setAttribute('cy', chartY(pred));
+      }
+    }
+    function rebuildChart(){
+      chartWrap.innerHTML = buildModelChart(state);
+      updateMarker();
+    }
+    tempSlider.addEventListener('input', ()=>{
+      state.temp = parseInt(tempSlider.value);
+      tempVal.textContent = state.temp;
+      updateMarker();
+    });
+    rainCheck.addEventListener('change', ()=>{
+      state.rain = rainCheck.checked;
+      updateMarker();
+    });
+    showClearChk.addEventListener('change', ()=>{ state.showClear = showClearChk.checked; rebuildChart(); });
+    showRainChk.addEventListener('change', ()=>{ state.showRain = showRainChk.checked; rebuildChart(); });
+    updateMarker();
+  }
+
+  // ---- 4) 모델 평가 시뮬레이션 (검증 라운드 + 예측 vs 실제 그래프) ----
+  function buildGuessChart(points){
+    const W=240, H=240, PAD=32, MAXV=700;
+    function gx(v){ return PAD + (v/MAXV)*(W-PAD-14); }
+    function gy(v){ return H-PAD - (v/MAXV)*(H-PAD-14); }
+    let svg = `<svg viewBox="0 0 ${W} ${H}" class="model-chart" xmlns="http://www.w3.org/2000/svg">`;
+    svg += `<line x1="${PAD}" y1="14" x2="${PAD}" y2="${H-PAD}" stroke="#3E5250" stroke-width="1"/>`;
+    svg += `<line x1="${PAD}" y1="${H-PAD}" x2="${W-14}" y2="${H-PAD}" stroke="#3E5250" stroke-width="1"/>`;
+    svg += `<line x1="${gx(0)}" y1="${gy(0)}" x2="${gx(MAXV)}" y2="${gy(MAXV)}" stroke="#D8DED4" stroke-width="1.5" stroke-dasharray="4,4"/>`;
+    svg += `<text x="${(W)/2}" y="${H-4}" text-anchor="middle" font-size="9.5" fill="#3E5250" font-family="IBM Plex Mono, monospace">내 예측(개) →</text>`;
+    svg += `<text x="12" y="${H/2}" text-anchor="middle" font-size="9.5" fill="#3E5250" font-family="IBM Plex Mono, monospace" transform="rotate(-90 12 ${H/2})">실제값(개) →</text>`;
+    points.forEach(p=>{
+      const err = Math.abs(p.guess-p.actual)/p.actual*100;
+      const color = err<=10 ? '#0C7A73' : (err<=20 ? '#D98E04' : '#C4483A');
+      svg += `<circle cx="${gx(p.guess)}" cy="${gy(p.actual)}" r="6" fill="${color}" fill-opacity="0.9" stroke="#fff" stroke-width="1.5"/>`;
+    });
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function initGuessSim(container){
+    const rounds = [
+      {temp:31, rain:false, actual:560},
+      {temp:26, rain:false, actual:340},
+      {temp:33, rain:true, actual:430}
+    ];
+    const state = { i:0, errors:[], points:[] };
+
+    function refChart(){
+      return `<div class="ref-chart-block">
+        <span class="cap">모델링 단계에서 찾은 추세선 (참고해서 예측해 보세요)</span>
+        <div class="chart-legend" style="margin-bottom:8px;">
+          <span><span class="legend-dot" style="background:#0C7A73;"></span>맑은 날</span>
+          <span><span class="legend-dot" style="background:#4472A8;"></span>비 오는 날</span>
+          <span><span class="legend-dot" style="background:#D98E04; border-radius:2px;"></span>맑은 날 추세선</span>
+          <span><span class="legend-dot" style="background:#4472A8; border-radius:2px;"></span>비 오는 날 추세선</span>
+        </div>
+        ${buildModelChart({showClear:true, showRain:true, showMarker:false})}
+      </div>`;
+    }
+
+    function render(){
+      if(state.i < rounds.length){
+        const r = rounds[state.i];
+        container.innerHTML = `<div class="sim-box"><div class="sim-head"><span class="sim-badge">🧪 실습</span><h4>모델 평가 시뮬레이션 — 내 모델을 검증해 보기</h4></div>
+        <p class="sim-instruction">모델링 단계에서 사용하지 않았던 새로운 날의 데이터입니다. 아래 추세선 그래프를 참고해서 판매량을 예측해 보세요. (${state.i+1}/${rounds.length}라운드)</p>
+        ${refChart()}
+        <div class="guess-layout" style="margin-top:16px;">
+          <div class="guess-left">
+            <div class="guess-card">
+              <div class="guess-temp">기온 <b>${r.temp}℃</b> ${r.rain?'☔ 비':'☀️ 맑음'}</div>
+              <input type="number" id="guessInput" class="sim-input" placeholder="예상 판매량(개)">
+              <button class="sim-btn small" id="guessSubmit">예측 제출</button>
+            </div>
+            <div id="guessFb"></div>
+          </div>
+          <div class="guess-right">
+            <span class="cap">내 예측 vs 실제 (라운드가 끝날 때마다 점이 추가돼요)</span>
+            ${buildGuessChart(state.points)}
+          </div>
+        </div>
+        </div>`;
+        const submitBtn = container.querySelector('#guessSubmit');
+        const input = container.querySelector('#guessInput');
+        const fb = container.querySelector('#guessFb');
+        submitBtn.addEventListener('click', ()=>{
+          const g = parseInt(input.value);
+          if(isNaN(g)){ input.focus(); return; }
+          const err = Math.abs(g-r.actual)/r.actual*100;
+          state.errors.push(err);
+          state.points.push({guess:g, actual:r.actual});
+          submitBtn.disabled = true; input.disabled = true;
+          fb.innerHTML = `<div class="sim-feedback">실제 판매량은 <b>${r.actual.toLocaleString()}개</b>였습니다. 오차: <b>${err.toFixed(1)}%</b></div>`;
+          const nextBtn = document.createElement('button');
+          nextBtn.className = 'sim-btn';
+          nextBtn.textContent = (state.i+1 < rounds.length) ? '다음 라운드 →' : '결과 확인하기 →';
+          nextBtn.addEventListener('click', ()=>{ state.i++; render(); });
+          fb.appendChild(nextBtn);
+          container.querySelector('.guess-right').innerHTML = `<span class="cap">내 예측 vs 실제 (라운드가 끝날 때마다 점이 추가돼요)</span>${buildGuessChart(state.points)}`;
+        });
+      } else {
+        const avg = state.errors.reduce((a,b)=>a+b,0)/state.errors.length;
+        const pass = avg <= 10;
+        container.innerHTML = `<div class="sim-box"><div class="sim-head"><span class="sim-badge">🧪 실습</span><h4>모델 평가 결과</h4></div>
+        ${refChart()}
+        <div class="guess-layout" style="margin-top:16px;">
+          <div class="guess-left">
+            <div class="sim-stats-row">
+              <div class="sim-stat ${pass?'good':'bad'}"><div class="sim-stat-l">평균 예측 오차</div><div class="sim-stat-n">${avg.toFixed(1)}%</div><div class="sim-stat-s">${rounds.length}회 검증 평균</div></div>
+            </div>
+            <div class="note-strip" style="margin-top:14px;">${pass? '오차가 크지 않은 편이므로, 이 모델은 문제 해결에 활용하기 적합하다고 볼 수 있습니다. (교과서 사례에서는 실제 오차 5% 수준일 때 활용 가능하다고 판단했습니다.)' : '오차가 큰 편입니다. 이런 경우 전처리나 모델링 단계로 돌아가 모델을 다시 다듬어야 합니다.'}</div>
+            <button class="sim-btn ghost" id="guessReset">↺ 다시 해보기</button>
+          </div>
+          <div class="guess-right">
+            <span class="cap">최종 예측 vs 실제 (점이 대각선에 가까울수록 정확)</span>
+            ${buildGuessChart(state.points)}
+          </div>
+        </div>
+        </div>`;
+        container.querySelector('#guessReset').addEventListener('click', ()=> initGuessSim(container));
+      }
+    }
+    render();
+  }
+
+  // ---- 5) 모델 활용 시뮬레이션 (생산량 결정) ----
+  function initApplySim(container){
+    container.innerHTML = `<div class="sim-box"><div class="sim-head"><span class="sim-badge">🧪 실습</span><h4>모델 활용 시뮬레이션 — 증산율은 어떻게 계산할까?</h4></div>
+    <p class="sim-instruction">모델링 단계에서 만든 예측식(기온 1℃당 판매량 변화)에 "작년 평균 기온"과 "이번 여름 전망 평균 기온"을 대입하면, 예상 판매량 증가율을 직접 계산할 수 있습니다. 슬라이더로 두 기온을 바꿔보며 계산 과정을 확인해 보세요.</p>
+    <div class="apply-calc">
+      <div class="apply-row">
+        <label class="predict-label">작년 7월 평균 기온: <b id="lastTempVal">29.4</b>℃</label>
+        <input type="range" min="25" max="34" step="0.1" value="29.4" id="lastTempSlider" class="sim-slider">
+      </div>
+      <div class="apply-row">
+        <label class="predict-label">이번 여름 전망 평균 기온(가정): <b id="fcTempVal">30.3</b>℃</label>
+        <input type="range" min="25" max="34" step="0.1" value="30.3" id="fcTempSlider" class="sim-slider">
+      </div>
+    </div>
+    <div class="sim-stats-row">
+      <div class="sim-stat"><div class="sim-stat-l">작년 기온 기준 예측 판매량</div><div class="sim-stat-n" id="predLastNum">-</div></div>
+      <div class="sim-stat-arrow">→</div>
+      <div class="sim-stat good"><div class="sim-stat-l">올해 전망 기온 기준 예측 판매량</div><div class="sim-stat-n" id="predFcNum">-</div></div>
+    </div>
+    <div class="sim-feedback" id="growthFb"></div>
+    <div class="predict-controls" style="margin-top:16px;">
+      <label class="predict-label">내가 결정할 생산량 증가율: <b id="prodVal">0</b>%</label>
+      <input type="range" min="0" max="10" step="0.5" value="0" id="prodSlider" class="sim-slider">
+    </div>
+    <div id="prodResult" class="note-strip" style="margin-top:14px;"></div>
+    </div>`;
+    const lastSlider = container.querySelector('#lastTempSlider');
+    const fcSlider = container.querySelector('#fcTempSlider');
+    const lastVal = container.querySelector('#lastTempVal');
+    const fcVal = container.querySelector('#fcTempVal');
+    const predLastNum = container.querySelector('#predLastNum');
+    const predFcNum = container.querySelector('#predFcNum');
+    const growthFb = container.querySelector('#growthFb');
+    const prodSlider = container.querySelector('#prodSlider');
+    const prodVal = container.querySelector('#prodVal');
+    const prodResult = container.querySelector('#prodResult');
+    let targetGrowth = 0;
+
+    function updateCalc(){
+      const lastTemp = parseFloat(lastSlider.value);
+      const fcTemp = parseFloat(fcSlider.value);
+      lastVal.textContent = lastTemp.toFixed(1);
+      fcVal.textContent = fcTemp.toFixed(1);
+      const predLast = predictFormula(lastTemp, false);
+      const predFc = predictFormula(fcTemp, false);
+      predLastNum.textContent = predLast.toLocaleString()+'개';
+      predFcNum.textContent = predFc.toLocaleString()+'개';
+      targetGrowth = (predFc-predLast)/predLast*100;
+      growthFb.innerHTML = `모델 예측식(기온이 1℃ 오르면 판매량이 약 ${Math.round(MODEL.slope).toLocaleString()}개씩 증가)에 두 기온을 대입하면, 예측 판매량이 <b>${predLast.toLocaleString()}개 → ${predFc.toLocaleString()}개</b>로 바뀌어 약 <b>${targetGrowth.toFixed(1)}%</b> 증가가 예상됩니다. (교과서 사례의 4.5%는 그 회사가 가진 데이터로 계산한 값이고, 우리가 만든 모델과 가정한 기온으로 다시 계산하면 이런 수치가 나옵니다 — 어떤 데이터로 계산하느냐에 따라 수치는 달라질 수 있습니다.)`;
+      updateProd();
+    }
+    function updateProd(){
+      const v = parseFloat(prodSlider.value);
+      prodVal.textContent = v;
+      const diff = v - targetGrowth;
+      let msg;
+      if(diff < -2){ msg = `생산량을 너무 적게 늘리면 수요를 따라가지 못해 품절이 발생할 수 있습니다. (모델 계산값: 약 ${targetGrowth.toFixed(1)}%)`; }
+      else if(Math.abs(diff) <= 1){ msg = `👍 모델이 계산한 적정 범위(약 ${targetGrowth.toFixed(1)}%)에 가깝습니다.`; }
+      else if(diff > 2){ msg = `생산량을 너무 많이 늘리면 다 팔지 못한 재고가 남을 위험이 있습니다. (모델 계산값: 약 ${targetGrowth.toFixed(1)}%)`; }
+      else { msg = `적정 범위에 다가가고 있어요. 모델 계산값(약 ${targetGrowth.toFixed(1)}%)과 비교해 보세요.`; }
+      prodResult.textContent = msg;
+    }
+    lastSlider.addEventListener('input', updateCalc);
+    fcSlider.addEventListener('input', updateCalc);
+    prodSlider.addEventListener('input', updateProd);
+    updateCalc();
+  }
+
+  renderPipeline(0);
+  renderDetail(0);
+
+  // ---------- Quiz ----------
+  const quizData = [
+    {
+      q:'데이터 과학의 문제 해결 과정 6단계는 반드시 순서대로 모두 거쳐야 한다.',
+      opts:['O','X'],
+      answer:'X',
+      fb:'문제 상황에 따라 일부 단계는 생략되거나 반복될 수 있고, 이전 단계로 되돌아갈 수도 있습니다.'
+    },
+    {
+      q:'데이터로부터 유용한 패턴을 추출하고 그 패턴을 기반으로 모델을 구축하는 단계는?',
+      opts:['데이터 수집하기','전처리 및 탐색하기','모델링하기','모델 평가하기'],
+      answer:'모델링하기',
+      fb:'모델링 단계에서는 데이터 속 패턴을 찾아 모델을 만듭니다.'
+    },
+    {
+      q:'데이터 과학에서 개인 정보와 같은 민감한 정보를 다룰 때 반드시 고려해야 하는 특징은?',
+      opts:['유연성','윤리적 고려','융합적 학문','데이터 중심적 접근'],
+      answer:'윤리적 고려',
+      fb:'데이터를 다룰 때는 개인 정보 처리와 보호에 대한 윤리적 고려가 반드시 필요합니다.'
+    },
+    {
+      q:'경험과 주관보다 데이터에 기반해 의사 결정을 내릴 때 얻을 수 있는 장점은?',
+      opts:['더 빠른 결정','더 객관적이고 합리적인 선택','더 적은 노력','더 많은 데이터 필요'],
+      answer:'더 객관적이고 합리적인 선택',
+      fb:'데이터 기반 의사 결정은 개인의 기억·경험·주관에 의존하는 방식보다 더 객관적이고 합리적인 선택을 가능하게 합니다.'
+    }
+  ];
+
+  const quizEl = document.getElementById('quiz');
+  quizEl.innerHTML = quizData.map((item,qi)=>`
+    <div class="q-item">
+      <div class="q-text"><b>Q${qi+1}.</b> ${item.q}</div>
+      <div class="q-opts">
+        ${item.opts.map(o=>`<button class="q-opt" data-q="${qi}" data-o="${o}">${o}</button>`).join('')}
+      </div>
+      <div class="q-fb" id="fb-${qi}"></div>
+    </div>
+  `).join('');
+
+  quizEl.querySelectorAll('.q-opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const qi = btn.dataset.q;
+      const chosen = btn.dataset.o;
+      const item = quizData[qi];
+      const group = quizEl.querySelectorAll(`.q-opt[data-q="${qi}"]`);
+      group.forEach(b=>{
+        b.disabled = true;
+        if(b.dataset.o === item.answer) b.classList.add('correct');
+        else if(b.dataset.o === chosen) b.classList.add('wrong');
+      });
+      const fb = document.getElementById(`fb-${qi}`);
+      fb.textContent = (chosen === item.answer ? '✅ 정답! ' : '❌ 오답. ') + item.fb;
+      fb.classList.add('show');
+    });
+  });
+</script>
+
+</body>
+</html>
